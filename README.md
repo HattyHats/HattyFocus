@@ -18,13 +18,18 @@
 
 ---
 
-**OpenFocus** is a client-side, browser-based photo editor designed to combine high-end tools with simple, responsive usability. It runs 100% locally on your machine, requiring no registration, remote servers, or internet connection after loading. 
+**OpenFocus** is a client-side, browser-based photo editor designed to combine high-end tools with simple, responsive usability. The editor does not require an account and processes photos in your browser, unless you choose to share a workspace through live collaboration. 
 
 Whether you need a quick auto-enhance, professional filters, curved text, smart background removal, or customized watermarks, OpenFocus provides an elegant workspace on both desktop and mobile screens.
 
 ---
 
 ## 🌟 Key Features
+
+### Quick Edit & Export
+* Choose Crop & Resize, Remove Background, or Make a Thumbnail, then open a photo. Open Full Studio starts a regular edit without a preset.
+* Make a Thumbnail starts with a YouTube composition guide and selects the 1280 × 720 export preset.
+* In Export, choose **Fit** to keep the whole edited canvas, or **Fill** to crop the edges to the target shape. The framing preview shows how the edit will be placed before you download it. Fit uses transparent padding for PNG/WebP unless the document has a solid background; JPEG uses white if there is no document color.
 
 ### 🎨 Adjustment Layers & Presets
 * **Slider Suite**: Control Brightness, Contrast, Highlights, Shadows, Saturation, Warmth, Tint, Clarity, Sharpness, Vignette, Blur, and Film Grain.
@@ -34,7 +39,7 @@ Whether you need a quick auto-enhance, professional filters, curved text, smart 
 ### ✂️ Smart Selectors & Background Removal
 * **Magic Brush / Magic Wand**: Select regions instantly based on color thresholds.
 * **Lasso Tool**: Draw precise freehand selections to edit or isolate regions.
-* **Background Remover (BGR)**: Mark foreground/keep zones and remove backgrounds securely, producing transparent PNGs with no grid residue.
+* **Background Remover (BGR)**: Automatically separate a clear subject, check the original and cutout side by side, then refine edges or touch them up manually. Use PNG or WebP for a transparent export. The first automatic cutout loads the model and runtime from the site; the photo is not uploaded.
 * **Blur Brush**: Draw over specific areas of the photo to apply selective depth-of-field focus.
 
 ### 📝 Text & Watermark Engines
@@ -65,7 +70,7 @@ OpenFocus is fully optimized to provide a native app-like experience on mobile S
 
 ## 🛠 Technology Stack
 
-OpenFocus is built to be lightweight, zero-dependency, and extremely fast:
+OpenFocus uses a browser-based editing engine and loads cutout assets on demand:
 * **Core Logic**: Pure Vanilla JavaScript (ES6+), HTML5 Canvas, and Context 2D APIs.
 * **Styling**: Vanilla CSS3 with Custom Properties (variables) for dark mode theme matching and fluid Glassmorphic blur effects.
 * **Database**: Local workspace states are saved locally on the client machine using **IndexedDB**.
@@ -79,10 +84,10 @@ Since OpenFocus is a client-side web application, running it locally is incredib
 
 1. Clone or download this directory:
    ```bash
-   git clone https://github.com/your-username/open-focus.git
-   cd open-focus
+   git clone https://github.com/HattyHats/HattyFocus.git
+   cd HattyFocus
    ```
-2. Simply double-click `index.html` to run it directly in your browser, or spin up a simple local server:
+2. Serve the site over local HTTP so the cutout worker and model can load:
    ```bash
    # Python 3
    python3 -m http.server 8000
@@ -97,6 +102,6 @@ Since OpenFocus is a client-side web application, running it locally is incredib
 ## 🛡 Privacy & Offline-First
 
 Your data is yours. OpenFocus performs all image processing, pixel manipulations, and file exports locally in your browser's sandboxed environment.
-* **No Server Uploads**: Images are read using the `FileReader` API locally. Nothing is ever sent to a remote backend.
-* **No Analytics**: Zero tracking scripts, ads, or third-party cookies.
+* **Local editing and export**: The normal editor reads, processes, and exports images in the browser. Live collaboration is optional and shares workspace content with participants.
+* **Hosted site**: Contains third-party ad placements. Optional collaboration can use browser networking and signaling.
 * **IndexedDB Local Storage**: Workspace recovery data stays safe in your browser's local sandbox storage.

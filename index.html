@@ -1294,6 +1294,24 @@ body.theme-light .btn-ghost:hover{background:rgba(0,0,0,0.06);color:#0f172a;}
 .mtitle{font-family:var(--font-d);font-size:21px;font-weight:600;margin-bottom:18px;color:var(--text);letter-spacing:-0.01em;}
 .macts{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;}
 
+/* QUICK EDIT, integrated with the empty workspace */
+.dz-card:has(#hf-quick-start){width:100%;max-width:540px}
+.dz-card:has(#hf-quick-start) .dring{width:56px;height:56px}
+.dz-card:has(#hf-quick-start) .dico-svg{width:27px;height:27px}
+#hf-quick-start{width:100%;text-align:left}
+.hf-quick-eyebrow{margin:0 0 8px;color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700}
+.hf-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hf-quick-btn{display:flex;align-items:center;gap:9px;text-align:left;min-width:0;
+  padding:10px;border:1px solid var(--border-light);background:var(--surface);color:var(--text);
+  border-radius:10px;cursor:pointer;font-family:inherit;}
+.hf-quick-btn strong,.hf-quick-btn small{display:block;line-height:1.35}
+.hf-quick-btn strong{font-size:13px;}
+.hf-quick-btn small{color:var(--text-muted);margin-top:2px;font-size:11px}
+.hf-quick-btn:hover,.hf-quick-btn[aria-pressed="true"]{border-color:var(--accent);background:rgba(212,163,89,.12)}
+.hf-quick-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hf-quick-icon{width:24px;flex:none;text-align:center;color:var(--accent);font-size:17px}
+#hf-quick-help{font-size:12px;color:var(--text-muted);line-height:1.45;margin:10px 0 0}
+@media(max-width:420px){.hf-quick-grid{gap:6px}.hf-quick-btn{padding:7px;gap:5px}.hf-quick-icon{width:17px;font-size:14px}}
 /* WELCOME SCREEN */
 #welcome{
   position:fixed;inset:0;z-index:2000;
@@ -4581,6 +4599,16 @@ body.zen-mode #rp-ad-dock {
 .hatty-creator-step a:focus-visible,.hatty-creator-step summary:focus-visible{outline:2px solid var(--accent,#67e8f9);outline-offset:3px;}
 .hatty-creator-step nav{display:flex;column-gap:1rem;flex-wrap:wrap;}
 </style>
+<style>
+#bgr-compare-dialog{width:min(850px,calc(100% - 24px));max-height:90vh;padding:18px;color:var(--text);background:var(--surface);border:1px solid var(--border-light);border-radius:16px;overflow:auto}
+#bgr-compare-dialog::backdrop{background:rgba(0,0,0,.72)}
+#bgr-compare-dialog header{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+#bgr-compare-dialog h2{font-size:clamp(17px,4vw,22px)}
+.bgr-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,2vw,12px)}
+.bgr-compare-grid figure{min-width:0;margin:0}
+.bgr-compare-grid figcaption{font-weight:650;font-size:13px;margin:0 0 7px}
+.bgr-compare-grid img{display:block;width:100%;aspect-ratio:4/5;max-height:68vh;object-fit:contain;background:repeating-conic-gradient(#555 0% 25%,#777 0% 50%) 0 0 / 18px 18px;border-radius:9px}
+</style>
 </head>
 <body>
 
@@ -4769,8 +4797,17 @@ body.zen-mode #rp-ad-dock {
               <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
             </svg>
           </div>
-          <div class="dtitle">Drop your photo here</div>
-          <div class="dsub">or paste from clipboard <kbd>Ctrl+V</kbd><br>Completely private — 100% processed client-side in your browser.</div>
+          <h1 class="dtitle">What are you making?</h1>
+          <section id="hf-quick-start" aria-label="Quick Edit">
+            <p class="hf-quick-eyebrow">Quick Edit</p>
+            <div class="hf-quick-grid" role="group" aria-label="Choose your starting tool">
+              <button type="button" class="hf-quick-btn" data-quick="crop" aria-pressed="false" onclick="chooseQuickEdit('crop')"><span class="hf-quick-icon" aria-hidden="true">⛶</span><span><strong>Crop &amp; Resize</strong><small>Reframe or change dimensions</small></span></button>
+              <button type="button" class="hf-quick-btn" data-quick="bgr" aria-pressed="false" onclick="chooseQuickEdit('bgr')"><span class="hf-quick-icon" aria-hidden="true">✂</span><span><strong>Remove Background</strong><small>Isolate a person or object</small></span></button>
+              <button type="button" class="hf-quick-btn" data-quick="thumbnail" aria-pressed="false" onclick="chooseQuickEdit('thumbnail')"><span class="hf-quick-icon" aria-hidden="true">▶</span><span><strong>Make a Thumbnail</strong><small>Start with a 16:9 YouTube guide</small></span></button>
+              <button type="button" class="hf-quick-btn" data-quick="studio" aria-pressed="true" onclick="chooseQuickEdit('studio'); openFile()"><span class="hf-quick-icon" aria-hidden="true">◫</span><span><strong>Open Full Studio</strong><small>Start with all editing tools</small></span></button>
+            </div>
+            <p id="hf-quick-help" role="status">Open, drop, or paste a photo, or try the sample. Editing stays in this browser.</p>
+          </section>
           <div class="dacts">
             <button class="btn btn-accent btn-export-glow" onclick="openFile()">📂 Open Photo</button>
             <button class="btn btn-outline" id="dz-resume-btn" onclick="RecentProjects.resumeLatest()">↺ Resume Last Edit</button>
@@ -5017,6 +5054,7 @@ body.zen-mode #rp-ad-dock {
       <div class="sep" style="height:16px"></div>
       <button class="btn btn-outline" style="font-size:11.5px;height:26px;padding:0 8px" onclick="CutoutStudio.openBackdropTab()" title="Add Solid/Gradient/Bokeh Backdrop, White Sticker Outline, or Drop Shadow">🎨 Backdrop &amp; FX</button>
       <button class="btn btn-outline" style="font-size:11.5px;height:26px;padding:0 8px" onclick="startLassoBrush()" title="Paint green to keep or red to erase">🖌 Touch-Up</button>
+      <button class="btn btn-outline" style="font-size:11.5px;height:26px;padding:0 8px" onclick="openBGRComparison()">Compare Cutout</button>
       <button class="btn btn-ghost" style="font-size:12px" onclick="cancelBGRRefine()">✕ Revert</button>
       <button class="btn btn-accent" style="font-size:12px" onclick="applyBGRRefine()">✓ Done</button>
     </div>
@@ -5791,21 +5829,13 @@ body.zen-mode #rp-ad-dock {
 
     <div class="bgr-panel active" id="bgr-panel-auto">
       <p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:16px">
-        Isolates and removes the background with client-side AI and guided edge refinement.
+        Removes the background with a model that runs in your browser. Your photo is not uploaded. Results vary with contrast, overlap and fine detail.
       </p>
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
-        <label style="font-size:12px;font-weight:600;color:var(--text);min-width:70px">Precision:</label>
-        <select id="bgr-ai-quality" style="flex:1;background:var(--surface-raised);border:1px solid var(--border-light);border-radius:var(--rs);padding:7px 10px;color:var(--text);font-family:var(--font-b)">
-          <option value="balanced" selected>Standard (Balanced — fp16)</option>
-          <option value="ultra">Ultra HD (Maximum Detail)</option>
-          <option value="fast">Fast & Lightweight (Quantized)</option>
-        </select>
-      </div>
       <div id="bgr-auto-progress" style="display:none;margin-bottom:14px">
         <div style="height:4px;background:var(--surface-raised);border-radius:2px;overflow:hidden">
           <div id="bgr-auto-fill" style="height:100%;background:var(--accent);width:0%;transition:width 0.2s"></div>
         </div>
-        <div style="font-size:11px;color:var(--text-muted);margin-top:6px;text-align:center" id="bgr-auto-status">Processing cutout…</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:6px;text-align:center" id="bgr-auto-status" role="status" aria-live="polite">Processing cutout…</div>
       </div>
       <div class="macts">
         <button class="btn btn-ghost" onclick="closeBGR()">Cancel</button>
@@ -6016,6 +6046,19 @@ body.zen-mode #rp-ad-dock {
         <span class="epr-dims">3840 × 2160</span>
       </div>
     </div>
+
+    <fieldset id="exp-frame-options" style="margin:0 0 7px;padding:0;border:0;min-width:0">
+      <legend style="margin-bottom:6px;font-size:11px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.6px">Framing</legend>
+      <div class="crop-ratio-btns" style="display:flex;gap:6px">
+        <button type="button" id="exp-frame-fit" class="crop-ratio-btn" aria-pressed="false" onclick="setExportFrame('fit')">Fit · whole photo</button>
+        <button type="button" id="exp-frame-fill" class="crop-ratio-btn active" aria-pressed="true" onclick="setExportFrame('fill')">Fill · crop edges</button>
+      </div>
+    </fieldset>
+    <p id="exp-frame-note" style="margin:0 0 6px;color:var(--text-dim);font-size:11px"></p>
+    <figure id="exp-frame-preview" style="margin:0 0 13px;padding:8px;border:1px solid var(--border-subtle);border-radius:8px;text-align:center;background:var(--surface-raised)" hidden>
+      <canvas id="exp-frame-canvas" role="img" aria-label="Export framing" style="display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--border-light);background:repeating-conic-gradient(#cbd5e1 0% 25%,#f8fafc 0% 50%) 0 0/12px 12px"></canvas>
+      <figcaption style="padding-top:5px;color:var(--text-dim);font-size:10px">Export preview · framing and edits</figcaption>
+    </figure>
 
     <!-- Quality Slider -->
     <div class="srow" id="exp-quality-row" style="margin-bottom:10px">
@@ -6551,7 +6594,7 @@ if ('serviceWorker' in navigator) {
 
 // CORE STATE & ENGINE
 const DSLIDERS = {br:0, co:0, hi:0, sh:0, sa:0, wa:0, ti:0, cl:0, sp:0, vi:0, bl:0, gr:0, shHue:0, shSat:0, midHue:0, midSat:0, hiHue:0, hiSat:0, stBal:0};
-let S = {tool:'move', zoom:1, hasImg:false, fmt:'jpg', expPreset:'original', obStep:0, panX:0, panY:0, canvasBg:'transparent', expScale:1, expTier:'balanced', imgName:'Photo', guideOverlay:'none', targetMaxKB:0, baMode:'v', cutoutBackdrop:{mode:'transparent', color:'#ffffff', gradient:'sunset', bokehBlur:14, imgSrc:null}};
+let S = {tool:'move', zoom:1, hasImg:false, fmt:'jpg', expPreset:'original', expFrame:'fill', obStep:0, panX:0, panY:0, canvasBg:'transparent', expScale:1, expTier:'balanced', imgName:'Photo', guideOverlay:'none', targetMaxKB:0, baMode:'v', cutoutBackdrop:{mode:'transparent', color:'#ffffff', gradient:'sunset', bokehBlur:14, imgSrc:null}};
 
 let layers = [];
 let selLayerId = null;
@@ -6690,6 +6733,7 @@ function restoreWorkspace(snap) {
         S.canvasBg = saved.canvasBg || 'transparent';
         S.fmt = saved.fmt || 'jpg';
         S.expPreset = saved.expPreset || 'original';
+        S.expFrame = saved.expFrame === 'fit' ? 'fit' : 'fill';
         S.expTier = saved.expTier || 'balanced';
         S.expScale = saved.expScale || 1;
         S.targetMaxKB = saved.targetMaxKB || 0;
@@ -6817,6 +6861,32 @@ function onWelcomeDrop(e) {
   }
 }
 
+// QUICK EDIT: choose a starting tool without limiting access to the full studio.
+let quickEditMode = 'studio';
+const quickEditInstructions = {
+  studio: 'Open, drop, or paste a photo, or try the sample. Editing stays in this browser.',
+  crop: 'Open, drop, or paste a photo to start cropping. Use Resize for exact pixel dimensions.',
+  bgr: 'Open, drop, or paste a photo to start. A clear person or object gives the best cutout.',
+  thumbnail: 'Open, drop, or paste a photo, or try the sample. Add text before exporting at 1280 × 720.'
+};
+function chooseQuickEdit(mode) {
+  if (!Object.hasOwn(quickEditInstructions, mode)) return;
+  quickEditMode = mode;
+  document.querySelectorAll('[data-quick]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.quick === mode));
+  });
+  document.getElementById('hf-quick-help').textContent = quickEditInstructions[mode];
+}
+function applyQuickEdit(mode) {
+  if (mode === 'crop' || mode === 'bgr') setTool(mode);
+  if (mode === 'thumbnail') {
+    setTool('move');
+    setGuideOverlay('youtube');
+    pickEP(document.querySelector('#em .epr[data-preset="youtube"]'), 'youtube');
+    toast('YouTube guide ready. Add text or export at 1280 × 720.');
+  }
+}
+
 // FILE & WORKSPACE INITIALIZATION
 function openFile() { document.getElementById('fi').click(); }
 function onFileInput(e) { const f = e.target.files[0]; if (f) loadFile(f); e.target.value = ''; }
@@ -6841,7 +6911,7 @@ function loadFile(f) {
     img.onload = () => {
       const maxDim = window.innerWidth <= 768 ? 2048 : 3840;
       downscaleImageIfNeeded(img, maxDim, scaledImg => {
-        initCanvas(scaledImg, f.name || 'Photo');
+        initCanvas(scaledImg, f.name || 'Photo', true);
       });
     };
     // Without this, an unsupported file (HEIC from an iPhone, RAW, a corrupt download)
@@ -6890,7 +6960,7 @@ function loadSample() {
   for (let x = 0; x <= 1400; x += 25) ox.lineTo(x, 780 - Math.sin(x * 0.007) * 90 - Math.sin(x * 0.02) * 35);
   ox.lineTo(1400, 900); ox.lineTo(0, 900); ox.fill();
 
-  initCanvas(oc, 'Golden-Sunset.jpg');
+  initCanvas(oc, 'Golden-Sunset.jpg', true);
   const img = new Image();
   img.onload = () => {
     if (origImg === oc) origImg = img;
@@ -6992,7 +7062,10 @@ function confirmResetAll() {
   toast('↺ Workspace reset! Ready for a new edit.');
 }
 
-function initCanvas(img, name) {
+function initCanvas(img, name, useQuickEdit = false) {
+  const startedFromHome = useQuickEdit && !S.hasImg;
+  const startingTool = startedFromHome ? quickEditMode : 'studio';
+  chooseQuickEdit('studio');
   origImg = img;
   _origDirty = false;
   S.hasImg = true;
@@ -7066,6 +7139,7 @@ function initCanvas(img, name) {
   zFit();
   requestAnimationFrame(() => zFit());
   toast(`📂 "${name}" loaded! Ready for creative editing.`);
+  if (startingTool !== 'studio') applyQuickEdit(startingTool);
   if (typeof CollabEngine !== 'undefined' && CollabEngine.isActive && CollabEngine.isActive() && (CollabEngine.isHost || CollabEngine.roomMode === 'edit')) {
     CollabEngine.sendMasterImage();
     CollabEngine.broadcast({ type: 'sync_sliders', sliders: getSliders() });
@@ -12200,6 +12274,7 @@ function openBGRModal() {
   document.getElementById('bgr-modal').classList.add('on');
 }
 function closeBGR() {
+  stopAutoCutout();
   document.getElementById('bgr-modal').classList.remove('on');
   cw.classList.add('transparent-bg');
 }
@@ -12291,18 +12366,20 @@ function onBGRRefineSliderInput() {
     const range = Math.max(1, hi - lo);
 
     for (let i = 0; i < raw.length; i++) {
-      const ba = blurredAlpha[i * 4];
+      const ba = blurredAlpha[i * 4 + 3];
       let a;
       if (ba <= lo) a = 0;
       else if (ba >= hi) a = 255;
       else a = Math.round(((ba - lo) / range) * 255);
-      d[i * 4 + 3] = a;
+      d[i * 4 + 3] = Math.round(d[i * 4 + 3] * a / 255);
     }
     tx.putImageData(imgData, 0, 0);
 
+    const refineTarget = BGRRefine.target;
     const newImg = new Image();
     newImg.onload = () => {
-      BGRRefine.target.bake(newImg);
+      if (!BGRRefine.active || BGRRefine.target !== refineTarget) return resolve(false);
+      refineTarget.bake(newImg);
       resolve(true);
     };
     newImg.onerror = () => resolve(false);
@@ -12329,416 +12406,150 @@ function applyBGRRefine() {
   toast('✓ Cutout edge finalized!');
 }
 
-function applyAutoBGR() {
-  return new Promise((resolve) => {
-    const target = getBGRTarget();
-    if (!target || !target.img || !target.w || !target.h) {
-      toast('⚠️ Open a photo first before removing background!');
-      return resolve(false);
-    }
-    const btn = document.getElementById('bgr-auto-btn');
-    if (btn) btn.disabled = true;
-    const prog = document.getElementById('bgr-auto-progress');
-    const fill = document.getElementById('bgr-auto-fill');
-    const status = document.getElementById('bgr-auto-status');
-    if (prog) prog.style.display = 'block';
-    if (fill) fill.style.width = '25%';
-    if (status) status.textContent = 'Scanning subject boundaries & contours…';
-
-    requestAnimationFrame(() => {
-      setTimeout(async () => {
-        try {
-          if (fill) fill.style.width = '60%';
-          if (status) status.textContent = 'Isolating background & preserving subject…';
-          await runIntelligentSaliencyCutout(btn, fill, status, prog);
-          resolve(true);
-        } catch (err) {
-          console.error('Cutout error:', err);
-          if (prog) prog.style.display = 'none';
-          if (btn) btn.disabled = false;
-          toast('⚠️ Cutout error: ' + (err && err.message ? err.message : 'Processing error'));
-          resolve(false);
-        }
-      }, 40);
-    });
+let cutoutWorker = null;
+let autoCutoutJob = null;
+function resetCutoutWorker() {
+  if (cutoutWorker) cutoutWorker.terminate();
+  cutoutWorker = null;
+}
+function stopAutoCutout() {
+  if (!autoCutoutJob) return;
+  autoCutoutJob.cancelled = true;
+  autoCutoutJob.abort?.();
+}
+function inferCutout(rgba, job, progress) {
+  return new Promise((resolve, reject) => {
+    if (!cutoutWorker) cutoutWorker = new Worker(new URL('./cutout/worker.js', document.baseURI));
+    const worker = cutoutWorker;
+    const settle = (error, value) => {
+      clearTimeout(timer);
+      job.abort = null;
+      worker.onmessage = worker.onerror = null;
+      if (error) { resetCutoutWorker(); reject(error); } else resolve(value);
+    };
+    const timer = setTimeout(() => settle(new Error('The cutout engine took too long.')), 60000);
+    job.abort = () => settle(new DOMException('Cutout cancelled', 'AbortError'));
+    worker.onerror = e => { e.preventDefault(); settle(new Error(e.message || 'The cutout engine could not start.')); };
+    worker.onmessage = ({data}) => {
+      if (data.stage) { progress(data.stage); return; }
+      if (data.error) { settle(new Error(data.error)); return; }
+      settle(null, data);
+    };
+    worker.postMessage({rgba:rgba.buffer},[rgba.buffer]);
   });
 }
-
-// MULTI-CUE SALIENCY & TORSO-AWARE GEODESIC MATTING ENGINE (100% PRIVATE & CLIENT-SIDE)
-function runIntelligentSaliencyCutout(btn, fillEl, statusEl, progEl) {
-  return new Promise((resolve, reject) => {
-    const target = getBGRTarget();
-    if (!target || !target.img || !target.w || !target.h || target.w <= 0 || target.h <= 0) {
-      if (progEl) progEl.style.display = 'none';
-      if (btn) btn.disabled = false;
-      toast('⚠️ Open a photo first before removing background!');
-      return resolve(false);
+async function applyAutoBGR() {
+  if (autoCutoutJob) return false;
+  const target = getBGRTarget();
+  if (!S.hasImg || !target?.img || !target.w || !target.h) {
+    toast('Open a photo first before removing the background.');
+    return false;
+  }
+  const current = target.img;
+  const input = BGRRefine.active && BGRRefine.target?.img === current ? BGRRefine.originalImg : current;
+  const job = autoCutoutJob = {cancelled:false,abort:null};
+  const btn = document.getElementById('bgr-auto-btn');
+  const panel = document.getElementById('bgr-auto-progress');
+  const fill = document.getElementById('bgr-auto-fill');
+  const status = document.getElementById('bgr-auto-status');
+  const say = (value, text) => {
+    if (fill) fill.style.width = value + '%';
+    if (status) status.textContent = text;
+  };
+  if (btn) btn.disabled = true;
+  if (panel) panel.style.display = 'block';
+  say(10,'Loading the local cutout engine…');
+  let completed = false;
+  function keepOriginal(message) {
+    say(0,message);
+    toast(message);
+    return false;
+  }
+  try {
+    const sample = document.createElement('canvas');
+    sample.width = sample.height = 320;
+    const sampleCtx = sample.getContext('2d',{willReadFrequently:true});
+    sampleCtx.drawImage(input,0,0,320,320);
+    const result = await inferCutout(sampleCtx.getImageData(0,0,320,320).data,job,stage=>{
+      if (stage === 'segmenting') say(60,'Separating foreground from background…');
+    });
+    if (job.cancelled) return false;
+    if (result.uncertain) return keepOriginal('No clear subject found. Your photo was not changed. Try the Brush or Color tool.');
+    if (getBGRTarget().img !== current) return keepOriginal('The active photo changed. Reopen Cutout to try again.');
+    say(85,'Preparing the transparent result…');
+    const mask = document.createElement('canvas');
+    mask.width = mask.height = result.side;
+    const maskCtx = mask.getContext('2d');
+    const smallMask = maskCtx.createImageData(result.side,result.side);
+    const alpha = new Uint8ClampedArray(result.alpha);
+    for (let i=0;i<alpha.length;i++) {
+      smallMask.data[i*4]=smallMask.data[i*4+1]=smallMask.data[i*4+2]=255;
+      smallMask.data[i*4+3]=alpha[i];
     }
-
-  const w = target.w, h = target.h;
-  const tc = document.createElement('canvas'); tc.width = w; tc.height = h;
-  const tx = tc.getContext('2d');
-  tx.drawImage(target.img || origImg, 0, 0, w, h);
-  const imgData = tx.getImageData(0, 0, w, h);
-  const d = imgData.data;
-
-  // Read precision quality dropdown
-  const quality = document.getElementById('bgr-ai-quality')?.value || 'balanced';
-  const maxDim = quality === 'ultra' ? 1024 : (quality === 'fast' ? 420 : 680);
-  const scale = Math.min(1.0, maxDim / Math.max(w, h));
-  const sw = Math.max(2, Math.round(w * scale));
-  const sh = Math.max(2, Math.round(h * scale));
-  const sN = sw * sh;
-
-  const sc = document.createElement('canvas'); sc.width = sw; sc.height = sh;
-  const scx = sc.getContext('2d');
-  scx.drawImage(target.img || origImg, 0, 0, sw, sh);
-  const sd = scx.getImageData(0, 0, sw, sh).data;
-
-  // 1. Upper Perimeter Background Palette Sampling
-  const bgClusters = [];
-  function addBgCluster(r, g, b) {
-    for (const c of bgClusters) {
-      if (Math.hypot(r - c.r, g - c.g, b - c.b) < 22) {
-        c.r = (c.r * c.n + r) / (c.n + 1);
-        c.g = (c.g * c.n + g) / (c.n + 1);
-        c.b = (c.b * c.n + b) / (c.n + 1);
-        c.n++;
-        return;
+    maskCtx.putImageData(smallMask,0,0);
+    const work = document.createElement('canvas');
+    work.width=target.w; work.height=target.h;
+    const workCtx=work.getContext('2d',{willReadFrequently:true});
+    workCtx.imageSmoothingQuality='high';
+    workCtx.drawImage(mask,0,0,target.w,target.h);
+    const largeMask=workCtx.getImageData(0,0,target.w,target.h).data;
+    workCtx.clearRect(0,0,target.w,target.h);
+    workCtx.drawImage(input,0,0,target.w,target.h);
+    const frame=workCtx.getImageData(0,0,target.w,target.h);
+    const raw=new Uint8Array(target.w*target.h);
+    let visible=0, retained=0, changed=0;
+    for (let i=0;i<raw.length;i++) {
+      const j=i*4+3, prev=frame.data[j];
+      raw[i]=largeMask[j];
+      if (prev>=24) {
+        visible++;
+        if (raw[i]>=128) retained++;
+        if (raw[i]<224) changed++;
       }
+      frame.data[j]=Math.round(prev*raw[i]/255);
     }
-    if (bgClusters.length < 40) {
-      bgClusters.push({ r, g, b, n: 1 });
-    }
-  }
-
-  const stepX = Math.max(2, Math.floor(sw / 45));
-  const stepY = Math.max(2, Math.floor(sh / 45));
-  const mTop = Math.max(1, Math.floor(sh * 0.03));
-  const mSide = Math.max(1, Math.floor(sw * 0.03));
-
-  // Sample Top border and Upper Left/Right borders
-  for (let x = 0; x < sw; x += stepX) {
-    const p0 = (0 * sw + x) * 4;
-    const p1 = (mTop * sw + x) * 4;
-    if (sd[p0 + 3] >= 20) addBgCluster(sd[p0], sd[p0 + 1], sd[p0 + 2]);
-    if (sd[p1 + 3] >= 20) addBgCluster(sd[p1], sd[p1 + 1], sd[p1 + 2]);
-  }
-  const maxSideY = Math.floor(sh * 0.70);
-  for (let y = 0; y < maxSideY; y += stepY) {
-    const pl = (y * sw + 0) * 4;
-    const pr = (y * sw + (sw - 1)) * 4;
-    if (sd[pl + 3] >= 20) addBgCluster(sd[pl], sd[pl + 1], sd[pl + 2]);
-    if (sd[pr + 3] >= 20) addBgCluster(sd[pr], sd[pr + 1], sd[pr + 2]);
-  }
-
-  if (!bgClusters.length) {
-    bgClusters.push({ r: sd[0] || 240, g: sd[1] || 240, b: sd[2] || 240, n: 1 });
-  }
-
-  function minBgDist(r, g, b) {
-    let minD = 9999;
-    for (const c of bgClusters) {
-      const dVal = Math.hypot(r - c.r, g - c.g, b - c.b);
-      if (dVal < minD) minD = dVal;
-    }
-    return minD;
-  }
-
-  // 2. Normalized Sobel Gradient
-  const lum = new Float32Array(sN);
-  for (let i = 0; i < sN; i++) {
-    const p = i * 4;
-    lum[i] = 0.299 * sd[p] + 0.587 * sd[p + 1] + 0.114 * sd[p + 2];
-  }
-  const grad = new Float32Array(sN);
-  for (let y = 1; y < sh - 1; y++) {
-    const yw = y * sw;
-    for (let x = 1; x < sw - 1; x++) {
-      const idx = yw + x;
-      const gx = ((lum[idx + 1] - lum[idx - 1]) * 2 + (lum[idx - sw + 1] - lum[idx - sw - 1]) + (lum[idx + sw + 1] - lum[idx - sw - 1])) / 4;
-      const gy = ((lum[idx + sw] - lum[idx - sw]) * 2 + (lum[idx + sw - 1] - lum[idx - sw - 1]) + (lum[idx + sw + 1] - lum[idx - sw + 1])) / 4;
-      grad[idx] = Math.sqrt(gx * gx + gy * gy);
-    }
-  }
-
-  // 3. Inclusive Portrait Skin, Hair & Torso Protection Zone
-  const isProtectedFG = new Uint8Array(sN);
-  const skinIndices = [];
-  let sumSkinX = 0, sumSkinY = 0;
-
-  for (let y = Math.floor(sh * 0.08); y < Math.floor(sh * 0.82); y++) {
-    for (let x = Math.floor(sw * 0.12); x < Math.floor(sw * 0.88); x++) {
-      const idx = y * sw + x;
-      const p = idx * 4;
-      const r = sd[p], g = sd[p + 1], b = sd[p + 2];
-      const cb = -0.168736 * r - 0.331264 * g + 0.5 * b + 128;
-      const cr = 0.5 * r - 0.418688 * g - 0.081312 * b + 128;
-      // Inclusive skin tone check across complexions
-      const skinLike = (cb >= 70 && cb <= 135 && cr >= 130 && cr <= 180 && r > g && r > b);
-      if (skinLike && minBgDist(r, g, b) > 26) {
-        skinIndices.push(idx);
-        sumSkinX += x;
-        sumSkinY += y;
-      }
-    }
-  }
-
-  const hasPortraitSubject = skinIndices.length >= Math.max(16, sN * 0.003);
-  let torsoMinX = 0, torsoMaxX = 0, torsoMinY = 0;
-
-  if (hasPortraitSubject) {
-    const avgSkinX = sumSkinX / skinIndices.length;
-    const avgSkinY = sumSkinY / skinIndices.length;
-    let minSx = sw, maxSx = 0, minSy = sh, maxSy = 0;
-    for (const idx of skinIndices) {
-      isProtectedFG[idx] = 1;
-      const sx = idx % sw, sy = Math.floor(idx / sw);
-      if (sx < minSx) minSx = sx;
-      if (sx > maxSx) maxSx = sx;
-      if (sy < minSy) minSy = sy;
-      if (sy > maxSy) maxSy = sy;
-    }
-    const faceW = Math.max(sw * 0.15, maxSx - minSx);
-    torsoMinX = Math.max(0, Math.floor(avgSkinX - faceW * 1.55));
-    torsoMaxX = Math.min(sw - 1, Math.ceil(avgSkinX + faceW * 1.55));
-    torsoMinY = Math.max(0, Math.floor(minSy));
-
-    // Mark torso/body column down to bottom of frame as protected foreground
-    for (let y = torsoMinY; y < sh; y++) {
-      const yw = y * sw;
-      for (let x = torsoMinX; x <= torsoMaxX; x++) {
-        const idx = yw + x;
-        const p = idx * 4;
-        if (minBgDist(sd[p], sd[p + 1], sd[p + 2]) > 28) {
-          isProtectedFG[idx] = 1;
-        }
-      }
-    }
-  }
-
-  // 4. Foreground Saliency Model (Center Ellipse & Bottom Horizon Protection)
-  const fgClusters = [];
-  function addFgCluster(r, g, b) {
-    for (const c of fgClusters) {
-      if (Math.hypot(r - c.r, g - c.g, b - c.b) < 26) {
-        c.r = (c.r * c.n + r) / (c.n + 1);
-        c.g = (c.g * c.n + g) / (c.n + 1);
-        c.b = (c.b * c.n + b) / (c.n + 1);
-        c.n++;
-        return;
-      }
-    }
-    if (fgClusters.length < 32) fgClusters.push({ r, g, b, n: 1 });
-  }
-
-  const cxCenter = sw * 0.5, cyCenter = sh * 0.55;
-  const rxCenter = sw * 0.32, ryCenter = sh * 0.36;
-
-  for (let y = Math.floor(sh * 0.15); y < Math.floor(sh * 0.90); y += stepY) {
-    for (let x = Math.floor(sw * 0.15); x < Math.floor(sw * 0.85); x += stepX) {
-      const dxNorm = (x - cxCenter) / rxCenter;
-      const dyNorm = (y - cyCenter) / ryCenter;
-      if (dxNorm * dxNorm + dyNorm * dyNorm <= 1.0) {
-        const p = (y * sw + x) * 4;
-        if (minBgDist(sd[p], sd[p + 1], sd[p + 2]) > 36) {
-          addFgCluster(sd[p], sd[p + 1], sd[p + 2]);
-        }
-      }
-    }
-  }
-
-  function minFgDist(r, g, b) {
-    let minD = 9999;
-    for (const c of fgClusters) {
-      const dVal = Math.hypot(r - c.r, g - c.g, b - c.b);
-      if (dVal < minD) minD = dVal;
-    }
-    return minD;
-  }
-
-  // 5. Geodesic Flood from Valid Outer Background Seeds
-  const barrier = new Float32Array(sN).fill(9999);
-  const BUCKETS = 128;
-  const buckets = Array.from({ length: BUCKETS }, () => []);
-
-  function seedPixel(idx) {
-    if (isProtectedFG[idx]) return;
-    const p = idx * 4;
-    const cDist = minBgDist(sd[p], sd[p + 1], sd[p + 2]);
-    let b = Math.floor(cDist > 25 ? (cDist - 25) * 0.85 : 0);
-    if (isNaN(b) || b < 0) b = 0;
-    else if (b >= BUCKETS) b = BUCKETS - 1;
-
-    if (b < barrier[idx]) {
-      barrier[idx] = b;
-      if (buckets[b]) buckets[b].push(idx);
-    }
-  }
-
-  // Seed top edge
-  for (let x = 0; x < sw; x++) seedPixel(x);
-  // Seed side edges down to 72%
-  for (let y = 1; y < Math.floor(sh * 0.72); y++) {
-    seedPixel(y * sw);
-    seedPixel(y * sw + (sw - 1));
-  }
-  // Bottom border: ONLY seed pixels that genuinely match upper background and outside portrait torso
-  const botY = sh - 1;
-  for (let x = 0; x < sw; x++) {
-    if (hasPortraitSubject && x >= torsoMinX && x <= torsoMaxX) continue;
-    const p = (botY * sw + x) * 4;
-    if (minBgDist(sd[p], sd[p + 1], sd[p + 2]) < 36) {
-      seedPixel(botY * sw + x);
-    }
-  }
-
-  const dxs = [-1, 1, 0, 0];
-  const dys = [0, 0, -1, 1];
-
-  for (let b = 0; b < BUCKETS; b++) {
-    const q = buckets[b];
-    if (!q) continue;
-    for (let i = 0; i < q.length; i++) {
-      const curr = q[i];
-      if (barrier[curr] < b) continue;
-      const cx = curr % sw, cy = Math.floor(curr / sw);
-      const curBarrier = barrier[curr];
-
-      for (let s = 0; s < 4; s++) {
-        const nx = cx + dxs[s];
-        const ny = cy + dys[s];
-        if (nx < 0 || nx >= sw || ny < 0 || ny >= sh) continue;
-        const nidx = ny * sw + nx;
-        if (isProtectedFG[nidx]) continue;
-
-        const np = nidx * 4;
-        const cDist = minBgDist(sd[np], sd[np + 1], sd[np + 2]);
-        const fDist = fgClusters.length ? minFgDist(sd[np], sd[np + 1], sd[np + 2]) : 9999;
-        const edge = grad[nidx];
-
-        let stepBarrier = 0;
-        if (edge > 24) stepBarrier += (edge - 24) * 1.6;
-        if (cDist > 28) stepBarrier += (cDist - 28) * 1.3;
-        if (fgClusters.length && fDist < cDist - 10) stepBarrier += 38;
-
-        let nextBarrier = Math.max(curBarrier, stepBarrier);
-        if (isNaN(nextBarrier)) nextBarrier = 9999;
-
-        if (nextBarrier < barrier[nidx]) {
-          barrier[nidx] = nextBarrier;
-          let bIdx = Math.floor(nextBarrier);
-          if (bIdx >= 0 && bIdx < BUCKETS && buckets[bIdx]) {
-            buckets[bIdx].push(nidx);
-          }
-        }
-      }
-    }
-  }
-
-  // 6. Build High-Resolution Mask with Hole-Filling BFS
-  const scMask = document.createElement('canvas'); scMask.width = sw; scMask.height = sh;
-  const scmCtx = scMask.getContext('2d');
-  const sImgData = scmCtx.createImageData(sw, sh);
-  const sMaskData = sImgData.data;
-
-  // Initial thresholding
-  const rawAlphaSmall = new Uint8Array(sN);
-  for (let i = 0; i < sN; i++) {
-    let alpha = 255;
-    if (isProtectedFG[i]) {
-      alpha = 255;
-    } else if (barrier[i] <= 32) {
-      alpha = 0;
-    } else if (barrier[i] >= 68) {
-      alpha = 255;
-    } else {
-      alpha = Math.round(((barrier[i] - 32) / 36) * 255);
-    }
-    rawAlphaSmall[i] = Math.max(0, Math.min(255, alpha));
-  }
-
-  // Hole-filling BFS: any background pixel completely enclosed inside foreground is restored
-  const extBg = new Uint8Array(sN);
-  const bgQueue = [];
-  function pushExtBg(x, y) {
-    const idx = y * sw + x;
-    if (!extBg[idx] && rawAlphaSmall[idx] < 128) {
-      extBg[idx] = 1;
-      bgQueue.push(idx);
-    }
-  }
-  for (let x = 0; x < sw; x++) { pushExtBg(x, 0); pushExtBg(x, sh - 1); }
-  for (let y = 1; y < sh - 1; y++) { pushExtBg(0, y); pushExtBg(sw - 1, y); }
-
-  let qHead = 0;
-  while (qHead < bgQueue.length) {
-    const curr = bgQueue[qHead++];
-    const cx = curr % sw, cy = Math.floor(curr / sw);
-    for (let s = 0; s < 4; s++) {
-      const nx = cx + dxs[s], ny = cy + dys[s];
-      if (nx < 0 || nx >= sw || ny < 0 || ny >= sh) continue;
-      const nidx = ny * sw + nx;
-      if (!extBg[nidx] && rawAlphaSmall[nidx] < 140) {
-        extBg[nidx] = 1;
-        bgQueue.push(nidx);
-      }
-    }
-  }
-
-  // Fill enclosed holes
-  for (let i = 0; i < sN; i++) {
-    let alpha = rawAlphaSmall[i];
-    if (alpha < 200 && !extBg[i]) {
-      alpha = 255; // Enclosed interior detail (eyes, glasses, shirt texture)
-    }
-    const p = i * 4;
-    sMaskData[p] = 255;
-    sMaskData[p + 1] = 255;
-    sMaskData[p + 2] = 255;
-    sMaskData[p + 3] = alpha;
-  }
-  scmCtx.putImageData(sImgData, 0, 0);
-
-  // 7. Upscale Mask to Full Target Size with High-Quality Guided Smoothing
-  const tcMask = document.createElement('canvas'); tcMask.width = w; tcMask.height = h;
-  const tcmCtx = tcMask.getContext('2d');
-  tcmCtx.imageSmoothingEnabled = true;
-  tcmCtx.imageSmoothingQuality = 'high';
-  tcmCtx.drawImage(scMask, 0, 0, w, h);
-  const fullAlphaData = tcmCtx.getImageData(0, 0, w, h).data;
-
-  const rawMask = new Uint8Array(w * h);
-  for (let i = 0; i < rawMask.length; i++) {
-    const a = fullAlphaData[i * 4 + 3];
-    rawMask[i] = a;
-    d[i * 4 + 3] = a;
-  }
-
-  if (fillEl) fillEl.style.width = '100%';
-  if (statusEl) statusEl.textContent = 'Cutout complete!';
-
-  tx.putImageData(imgData, 0, 0);
-  const newImg = new Image();
-  newImg.onload = () => {
-    if (progEl) progEl.style.display = 'none';
-    if (btn) btn.disabled = false;
-    const preCutout = (BGRRefine.active && BGRRefine.originalImg) ? BGRRefine.originalImg : target.img;
-    target.bake(newImg, '🔮 Background Removed');
-    BGRRefine.init(target, preCutout, newImg, rawMask);
+    if (!visible || retained/visible < 0.005 || changed/visible < 0.005)
+      return keepOriginal('No useful cutout was found. Your photo was not changed. Try the Brush or Color tool.');
+    workCtx.putImageData(frame,0,0);
+    const output=new Image();
+    output.src=work.toDataURL('image/png');
+    await output.decode();
+    if (job.cancelled) return false;
+    if (getBGRTarget().img !== current) return keepOriginal('The active photo changed. Reopen Cutout to try again.');
+    target.bake(output,'Background Removed');
+    BGRRefine.init(target,input,output,raw);
+    completed = true;
+    autoCutoutJob=null;
     closeBGR();
     document.getElementById('bgr-refine-bar')?.classList.add('on');
     renderCanvas();
-    toast('✨ Background removed cleanly! Use Edge Refine below to fine-tune.');
-    resolve(true);
+    toast('Background removed. Compare the result or refine the edge.');
+    return true;
+  } catch (error) {
+    if (job.cancelled || error?.name==='AbortError') return false;
+    console.warn('Local cutout:',error);
+    return keepOriginal('Cutout could not run. Your photo was not changed. Try again or use the Brush.');
+  } finally {
+    if (autoCutoutJob === job) autoCutoutJob=null;
+    if (btn) btn.disabled=false;
+    if (panel && (completed || job.cancelled)) panel.style.display='none';
+  }
+}
+
+function openBGRComparison() {
+  if (!BGRRefine.active || !BGRRefine.originalImg || !BGRRefine.target?.img) return;
+  const dialog=document.getElementById('bgr-compare-dialog');
+  const setImage=(id, source)=>{
+    const img=document.getElementById(id);
+    img.src=source instanceof HTMLCanvasElement ? source.toDataURL('image/png') : source.src;
   };
-  newImg.onerror = (e) => {
-    if (progEl) progEl.style.display = 'none';
-    if (btn) btn.disabled = false;
-    reject(e);
-  };
-  newImg.src = tc.toDataURL('image/png');
-  });
+  setImage('bgr-compare-original',BGRRefine.originalImg);
+  setImage('bgr-compare-cutout',BGRRefine.target.img);
+  if (!dialog.open) dialog.showModal();
+}
+function clearBGRComparisonImages() {
+  for (const id of ['bgr-compare-original','bgr-compare-cutout'])
+    document.getElementById(id)?.removeAttribute('src');
 }
 
 // COLOR SAMPLE BACKGROUND REMOVAL (WITH INTERACTIVE EYEDROPPER & SKIN PROTECTION)
@@ -13777,8 +13588,55 @@ function onTargetMaxKBInput(val) {
   _updateSizeEst();
 }
 
+function setExportFrame(mode) {
+  if (S.expPreset === 'original' || !['fit','fill'].includes(mode)) return;
+  S.expFrame = mode;
+  triggerAutoSave();
+  _updateSizeEst();
+}
+
+let exportFramePreviewRAF = 0;
+function refreshExportFrame(dims) {
+  const frame = S.expFrame === 'fit' ? 'fit' : 'fill';
+  const original = S.expPreset === 'original';
+  const note = document.getElementById('exp-frame-note');
+  ['fit','fill'].forEach(mode => {
+    const btn = document.getElementById('exp-frame-' + mode);
+    if (!btn) return;
+    btn.disabled = original;
+    btn.classList.toggle('active', !original && frame === mode);
+    btn.setAttribute('aria-pressed', String(!original && frame === mode));
+  });
+  if (note) {
+    const customBg = S.canvasBg && S.canvasBg !== 'transparent';
+    note.textContent = original ? 'Original Resolution keeps the current canvas. Choose a size preset to use Fit or Fill.'
+      : frame === 'fill' ? 'Fills the frame edge to edge; some edges may be cropped.'
+      : customBg ? 'Keeps the full canvas and uses your canvas background for any padding.'
+      : S.fmt === 'jpg' ? 'Keeps the full canvas with white padding where needed.'
+      : 'Keeps the full canvas with transparent padding where needed.';
+  }
+  cancelAnimationFrame(exportFramePreviewRAF);
+  exportFramePreviewRAF = requestAnimationFrame(() => {
+    const figure = document.getElementById('exp-frame-preview');
+    const preview = document.getElementById('exp-frame-canvas');
+    if (!figure || !preview || !document.getElementById('em')?.classList.contains('on')) return;
+    try {
+      const ratio = Math.min(1, 360 / dims.w, 138 / dims.h);
+      preview.width = Math.max(1, Math.round(dims.w * ratio));
+      preview.height = Math.max(1, Math.round(dims.h * ratio));
+      renderPhotoExportFrame(preview, photoExportMime(), dims);
+      preview.setAttribute('aria-label', `${original ? 'Original canvas' : frame === 'fit' ? 'Fit whole photo' : 'Fill crop edges'} export framing, ${dims.w} by ${dims.h} pixels`);
+      figure.hidden = false;
+    } catch {
+      figure.hidden = true;
+    }
+  });
+}
+
 let _sizeEstBlobTimer = null;
+let sizeHintRevision = 0;
 function _updateSizeEst() {
+  sizeHintRevision++;
   const sizeEl = document.getElementById('exp-size-est');
   const dimsEl = document.getElementById('exp-dims-est');
   const profEl = document.getElementById('exp-profile-est');
@@ -13786,6 +13644,7 @@ function _updateSizeEst() {
 
   const dims = getExpDimensions();
   if (dimsEl) dimsEl.textContent = `${dims.w} × ${dims.h} px`;
+  refreshExportFrame(dims);
 
   const scaleStr = S.expScale === 2 ? ' (2x Super-Detail)' : (S.expScale === 0.5 ? ' (0.5x Half)' : '');
   const tierStr = S.expTier === 'ultra' ? '💎 Ultra Master' : (S.expTier === 'web' ? '⚡ Compact Web' : '✨ Studio High');
@@ -13808,8 +13667,8 @@ function _updateSizeEst() {
     if (fmt === 'webp') return pixels * (0.05 + (q * q) * 0.35);
     return q >= 0.99 ? pixels * 0.85 : pixels * (0.07 + Math.pow(q, 3) * 0.45);
   };
-  const capBytes = S.targetMaxKB > 0 ? S.targetMaxKB * 1024 : Infinity;
-  const estFor = fmt => Math.min(rawFor(fmt), capBytes);
+  // An estimate must not claim the target is already met before encoding.
+  const estFor = fmt => rawFor(fmt);
   const estBytes = estFor(S.fmt);
   if (sizeEl) sizeEl.textContent = '~' + formatBytes(Math.round(estBytes));
 
@@ -13831,6 +13690,8 @@ function _updateSizeEst() {
   clearTimeout(_sizeEstBlobTimer);
   _sizeEstBlobTimer = setTimeout(() => {
     if (!S.hasImg || !canvas || !document.getElementById('em')?.classList.contains('on')) return;
+    const requestedFormat = S.fmt;
+    const revision = sizeHintRevision;
     // A downscaled PNG sample reports far less than the real file (a smooth 1400×900 photo
     // measured 15KB at 960px but 297KB at full size), so keep the estimate that comes from
     // the photo's own PNG data instead of overwriting it with a sample projection.
@@ -13840,22 +13701,13 @@ function _updateSizeEst() {
     const sw = Math.max(1, Math.round(dims.w * sampleScale));
     const sh = Math.max(1, Math.round(dims.h * sampleScale));
     const sc = document.createElement('canvas'); sc.width = sw; sc.height = sh;
-    const sx = sc.getContext('2d');
-    if (S.fmt === 'jpg') {
-      sx.fillStyle = (S.canvasBg && S.canvasBg !== 'transparent') ? S.canvasBg : '#ffffff';
-      sx.fillRect(0, 0, sw, sh);
-    }
-    sx.drawImage(canvas, 0, 0, sw, sh);
+    try { renderPhotoExportFrame(sc, mime, dims); } catch { return; }
     if (sc.toBlob) {
       sc.toBlob(b => {
-        if (!b || !sizeEl) return;
+        if (!b || !sizeEl || requestedFormat !== S.fmt || revision !== sizeHintRevision) return;
         const areaFactor = (dims.w * dims.h) / (sw * sh);
-        let projected = Math.round(b.size * Math.pow(areaFactor, 0.86));
-        if (S.targetMaxKB > 0 && projected > S.targetMaxKB * 1024) {
-          sizeEl.textContent = `≤ ${formatBytes(S.targetMaxKB * 1024)} (Auto-Fit)`;
-        } else {
-          sizeEl.textContent = '~' + formatBytes(projected);
-        }
+        const projected = Math.round(b.size * Math.pow(areaFactor, 0.86));
+        sizeEl.textContent = '~' + formatBytes(projected);
       }, mime, q);
     }
   }, 140);
@@ -13868,273 +13720,191 @@ function _canvasToBlobPromise(cvs, mime, q) {
   });
 }
 
-async function compressCanvasToMaxBytes(expCanvas, mime, initialQuality, maxBytes, bgColor) {
+async function compressCanvasToMaxBytes(expCanvas, mime, initialQuality, maxBytes) {
   const first = await _canvasToBlobPromise(expCanvas, mime, initialQuality);
   if (!first || !maxBytes || first.size <= maxBytes) {
-    return { blob: first, canvas: expCanvas, quality: initialQuality };
+    return { blob: first, canvas: expCanvas };
   }
 
-  // A PNG that must meet a byte cap is re-encoded as JPEG, and JPEG has no alpha: the
-  // browser paints transparent pixels black. Flatten onto the canvas colour first so a
-  // background-removed cutout still exports on white instead of a black rectangle.
-  let workCanvas = expCanvas;
-  if (mime === 'image/png') {
-    workCanvas = document.createElement('canvas');
-    workCanvas.width = expCanvas.width;
-    workCanvas.height = expCanvas.height;
-    const wctx = workCanvas.getContext('2d');
-    wctx.fillStyle = bgColor || '#ffffff';
-    wctx.fillRect(0, 0, workCanvas.width, workCanvas.height);
-    wctx.drawImage(expCanvas, 0, 0);
-  }
+  // Some browsers substitute PNG if the requested encoding is unavailable.
+  // Keep the actual format for fitting and use the actual MIME for the filename.
+  const effectiveMime = first.type || mime;
+  const lossy = ['image/jpeg', 'image/webp'].includes(effectiveMime);
+  let best = { blob: first, canvas: expCanvas };
 
-  // Step 1: Binary search encoding quality (for lossy formats JPEG / WebP, or switch PNG -> WebP if needed)
-  const effectiveMime = mime === 'image/png' ? 'image/jpeg' : mime;
-  let blob = first;
-  let lo = 0.08, hi = initialQuality, bestBlob = blob, bestQ = lo, bestCanvas = expCanvas;
-  for (let iter = 0; iter < 6; iter++) {
-    const mid = (lo + hi) / 2;
-    const candidate = await _canvasToBlobPromise(workCanvas, effectiveMime, mid);
-    if (candidate && candidate.size <= maxBytes) {
-      bestBlob = candidate;
-      bestQ = mid;
-      bestCanvas = workCanvas;
-      lo = mid;
-    } else {
-      hi = mid;
+  if (lossy) {
+    let lo = 0.08, hi = Math.max(lo, initialQuality);
+    let fit = null;
+    for (let i = 0; i < 7; i++) {
+      const q = i === 0 ? lo : (lo + hi) / 2;
+      const candidate = await _canvasToBlobPromise(expCanvas, effectiveMime, q);
+      if (candidate?.type === effectiveMime && candidate.size < best.blob.size) {
+        best = { blob: candidate, canvas: expCanvas };
+      }
+      if (candidate?.type === effectiveMime && candidate.size <= maxBytes) {
+        fit = { blob: candidate, canvas: expCanvas };
+        lo = q;
+      } else {
+        if (i === 0) break; // Even the lowest quality requires resizing.
+        hi = q;
+      }
     }
-  }
-  if (bestBlob && bestBlob.size <= maxBytes) {
-    return { blob: bestBlob, canvas: bestCanvas, quality: bestQ };
+    if (fit) return fit;
   }
 
-  // Step 2: If even low quality exceeds maxBytes, progressively scale dimensions down until <= maxBytes
-  let curCanvas = workCanvas;
-  for (let step = 0; step < 5; step++) {
-    const ratio = Math.max(0.45, Math.min(0.85, Math.sqrt(maxBytes / Math.max(1, bestBlob.size)) * 0.92));
-    const nw = Math.max(64, Math.round(curCanvas.width * ratio));
-    const nh = Math.max(64, Math.round(curCanvas.height * ratio));
-    const nextC = document.createElement('canvas');
-    nextC.width = nw; nextC.height = nh;
-    const nx = nextC.getContext('2d');
-    nx.imageSmoothingEnabled = true;
-    nx.imageSmoothingQuality = 'high';
-    nx.drawImage(curCanvas, 0, 0, nw, nh);
-    curCanvas = nextC;
-    const candidate = await _canvasToBlobPromise(curCanvas, effectiveMime, 0.72);
-    if (candidate) {
-      bestBlob = candidate;
-      bestCanvas = curCanvas;
-      if (candidate.size <= maxBytes) break;
-    }
+  // Resize at the same aspect ratio. PNG stays PNG with its alpha channel;
+  // a thin image never grows to meet an arbitrary minimum dimension.
+  let cur = expCanvas;
+  for (let i = 0; i < 9; i++) {
+    const ratio = Math.max(0.35, Math.min(0.85, Math.sqrt(maxBytes / best.blob.size) * 0.92));
+    const w = Math.max(1, Math.floor(cur.width * ratio));
+    const h = Math.max(1, Math.floor(cur.height * ratio));
+    if (w === cur.width && h === cur.height) break;
+    const scaled = document.createElement('canvas');
+    scaled.width = w;
+    scaled.height = h;
+    const ctx = scaled.getContext('2d');
+    if (!ctx) break;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(cur, 0, 0, w, h);
+    cur = scaled;
+    const candidate = await _canvasToBlobPromise(cur, effectiveMime, lossy ? Math.min(initialQuality, 0.72) : undefined);
+    if (candidate?.type !== effectiveMime) continue;
+    if (candidate.size <= maxBytes) return { blob: candidate, canvas: cur };
+    if (candidate.size < best.blob.size) best = { blob: candidate, canvas: cur };
   }
-  return { blob: bestBlob, canvas: bestCanvas, quality: 0.72 };
+  return best;
 }
 
-async function doExport() {
-  if (!S.hasImg) { toast('Open a photo first!'); closeEM(); return; }
-  const quality = (parseInt(document.getElementById('exp-quality').value) || 92) / 100;
-  const mime = {jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp'}[S.fmt] || 'image/jpeg';
-  const sizes = {instagram: [1080, 1080], youtube: [1280, 720], tiktok: [1080, 1920], uhd4k: [3840, 2160]};
-  const scale = S.expScale || 1;
+function photoExportMime() {
+  return {jpg:'image/jpeg', png:'image/png', webp:'image/webp'}[S.fmt] || 'image/jpeg';
+}
 
-  let targetW, targetH;
-  if (S.expPreset === 'original' || !sizes[S.expPreset]) {
-    targetW = Math.round(canvas.width * scale);
-    targetH = Math.round(canvas.height * scale);
-  } else {
-    const [pw, ph] = sizes[S.expPreset];
-    targetW = Math.round(pw * scale);
-    targetH = Math.round(ph * scale);
+// Render the same edited canvas, framing and backing at preview and export sizes.
+// Frame calculations use final dimensions before the preview is downsampled.
+function renderPhotoExportFrame(out, mime, dims) {
+  const ctx = out.getContext('2d');
+  if (!ctx) throw new Error('This browser could not create the export canvas.');
+  const sx = out.width / dims.w;
+  const sy = out.height / dims.h;
+  const sourceW = canvas.width;
+  const sourceH = canvas.height;
+  ctx.save();
+  try {
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.clearRect(0, 0, out.width, out.height);
+    const customBg = S.canvasBg && S.canvasBg !== 'transparent';
+    if (mime === 'image/jpeg' || customBg) {
+      ctx.fillStyle = customBg ? S.canvasBg : '#ffffff';
+      ctx.fillRect(0, 0, out.width, out.height);
+    }
+    if (S.expPreset === 'original') {
+      ctx.setTransform(out.width / sourceW, 0, 0, out.height / sourceH, 0, 0);
+    } else {
+      const fit = S.expFrame === 'fit';
+      const scale = (fit ? Math.min : Math.max)(dims.w / sourceW, dims.h / sourceH);
+      ctx.setTransform(sx * scale, 0, 0, sy * scale,
+        sx * (dims.w - sourceW * scale) / 2, sy * (dims.h - sourceH * scale) / 2);
+    }
+    // A previous manual crop remains authoritative, even for layers whose bounds
+    // extend outside that edited canvas.
+    ctx.beginPath();
+    ctx.rect(0, 0, sourceW, sourceH);
+    ctx.clip();
+    compositeClean(ctx, sourceW, sourceH, { noClear:true });
+  } finally {
+    ctx.restore();
   }
+}
 
+function buildPhotoExportCanvas(mime) {
+  const dims = getExpDimensions();
   const exp = document.createElement('canvas');
-  exp.width = targetW;
-  exp.height = targetH;
-  const expCtx = exp.getContext('2d');
-  expCtx.imageSmoothingEnabled = true;
-  expCtx.imageSmoothingQuality = 'high';
+  exp.width = Math.max(1, dims.w);
+  exp.height = Math.max(1, dims.h);
+  renderPhotoExportFrame(exp, mime, dims);
+  return exp;
+}
 
-  if (S.fmt === 'jpg') {
-    expCtx.fillStyle = (S.canvasBg && S.canvasBg !== 'transparent') ? S.canvasBg : '#ffffff';
-    expCtx.fillRect(0, 0, targetW, targetH);
-  }
+let photoExportInProgress = false;
+async function deliverPhoto(useShare = false) {
+  if (!S.hasImg) { toast('Open a photo first!'); return; }
+  if (photoExportInProgress) return;
+  photoExportInProgress = true;
+  try {
+    const quality = (parseInt(document.getElementById('exp-quality').value) || 92) / 100;
+    const mime = photoExportMime();
+    const cap = S.targetMaxKB > 0 ? S.targetMaxKB * 1024 : 0;
+    const baseName = (S.imgName || 'Masterpiece').replace(/[^a-zA-Z0-9_-]/g, '_');
+    const exp = buildPhotoExportCanvas(mime);
+    const result = await compressCanvasToMaxBytes(exp, mime, quality, cap);
+    const blob = result.blob;
+    if (!blob?.size) throw new Error('The browser couldn’t encode this photo. Try a smaller export size.');
+    const actualExt = blobExtFor(blob.type || mime);
+    const { width, height } = result.canvas;
+    const filename = `HattyFocus_${baseName}_${width}x${height}.${actualExt}`;
+    const notes = [];
+    if (blob.type && blob.type !== mime) notes.push(`browser used ${actualExt.toUpperCase()} instead`);
+    if (width !== exp.width || height !== exp.height) notes.push('resized to approach your target');
+    if (cap && blob.size > cap) notes.push(`over your ${formatBytes(cap)} target`);
+    const details = `${width}×${height} ${actualExt.toUpperCase()} · ${formatBytes(blob.size)}${notes.length ? ' · ' + notes.join('; ') : ''}`;
 
-  // Composite directly at export resolution through a scale transform: vector shapes,
-  // arrows, callouts and text are re-rasterized crisply instead of upscaled from a bitmap.
-  if (S.expPreset === 'original' || !sizes[S.expPreset]) {
-    const sx = targetW / canvas.width, sy = targetH / canvas.height;
-    expCtx.setTransform(sx, 0, 0, sy, 0, 0);
-    compositeClean(expCtx, canvas.width, canvas.height, { noClear: true });
-    expCtx.setTransform(1, 0, 0, 1, 0, 0);
-  } else {
-    const s = Math.max(targetW / canvas.width, targetH / canvas.height);
-    const dw = canvas.width * s;
-    const dh = canvas.height * s;
-    expCtx.setTransform(s, 0, 0, s, (targetW - dw) / 2, (targetH - dh) / 2);
-    compositeClean(expCtx, canvas.width, canvas.height, { noClear: true });
-    expCtx.setTransform(1, 0, 0, 1, 0, 0);
-  }
-
-  const baseName = (S.imgName || 'Masterpiece').replace(/[^a-zA-Z0-9_-]/g, '_');
-  const maxBytes = (S.targetMaxKB && S.targetMaxKB > 0) ? S.targetMaxKB * 1024 : 0;
-
-  if (exp.toBlob) {
-    const res = await compressCanvasToMaxBytes(exp, mime, quality, maxBytes, (S.canvasBg && S.canvasBg !== 'transparent') ? S.canvasBg : '#ffffff');
-    const blob = res.blob;
-    const finalW = res.canvas.width, finalH = res.canvas.height;
-    // A PNG that must fit a target size is re-encoded as JPEG by the compressor, so the
-    // file extension has to follow the bytes we actually produced, not the chosen format.
-    const outExt = blobExtFor((blob && blob.type) || mime);
-    const converted = outExt !== S.fmt;
-    const filename = `HattyFocus_${baseName}_${finalW}x${finalH}.${outExt}`;
-    if (!blob) {
-      const a = document.createElement('a');
-      a.download = filename;
-      a.href = exp.toDataURL(mime, quality);
-      a.click();
-      closeEM();
-      toast(`✅ Exported ${finalW}×${finalH} ${S.fmt.toUpperCase()} (EXIF Stripped)!`);
-      return;
+    if (useShare && navigator.share && navigator.canShare) {
+      try {
+        const file = new File([blob], filename, { type: blob.type || mime });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: baseName });
+          closeEM();
+          toast(`Shared ${details}`);
+          return;
+        }
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+        // Native sharing may not be available in this browser context.
+      }
     }
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.download = filename;
     a.href = url;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 8000);
+    try { a.click(); } finally { setTimeout(() => URL.revokeObjectURL(url), 8000); }
     closeEM();
-    toast(`✅ Exported ${finalW}×${finalH} ${outExt.toUpperCase()} (${formatBytes(blob.size)} · EXIF Stripped)${converted ? ' — auto-converted to fit the size cap' : ''}!`);
-  } else {
-    const filename = `HattyFocus_${baseName}_${targetW}x${targetH}.${S.fmt}`;
-    const a = document.createElement('a');
-    a.download = filename;
-    a.href = exp.toDataURL(mime, quality);
-    a.click();
-    closeEM();
-    toast(`✅ Exported ${targetW}×${targetH} ${S.fmt.toUpperCase()}!`);
+    toast(`Exported ${details}`);
+  } catch (err) {
+    toast(err?.message || 'Could not export this photo.');
+  } finally {
+    photoExportInProgress = false;
   }
 }
 
-function doCopyImage() {
+function doExport() { return deliverPhoto(false); }
+
+// Clipboard intentionally uses PNG, but shares the same crop and dimensions
+// as download/share rather than maintaining a separate list of presets.
+async function doCopyImage() {
   if (!S.hasImg) { toast('Open a photo first!'); return; }
-  const scale = S.expScale || 1;
-  const sizes = {
-    instagram: [1080, 1080],
-    tiktok: [1080, 1920],
-    ig_story: [1080, 1920],
-    twitter: [1200, 675],
-    facebook: [1200, 630],
-    youtube: [1280, 720],
-    print: [3000, 2000],
-    uhd4k: [3840, 2160]
-  };
-
-  const src = document.createElement('canvas');
-  src.width = canvas.width;
-  src.height = canvas.height;
-  compositeClean(src.getContext('2d'), canvas.width, canvas.height);
-
-  let targetW, targetH;
-  if (S.expPreset === 'original' || !sizes[S.expPreset]) {
-    targetW = Math.round(canvas.width * scale);
-    targetH = Math.round(canvas.height * scale);
-  } else {
-    const [pw, ph] = sizes[S.expPreset];
-    targetW = Math.round(pw * scale);
-    targetH = Math.round(ph * scale);
+  if (!navigator.clipboard || !window.ClipboardItem) {
+    toast('Clipboard image copy is not supported by this browser.');
+    return;
   }
-
-  const exp = document.createElement('canvas');
-  exp.width = targetW;
-  exp.height = targetH;
-  const expCtx = exp.getContext('2d');
-  expCtx.imageSmoothingEnabled = true;
-  expCtx.imageSmoothingQuality = 'high';
-
-  if (S.canvasBg && S.canvasBg !== 'transparent') {
-    expCtx.fillStyle = S.canvasBg;
-    expCtx.fillRect(0, 0, targetW, targetH);
+  try {
+    const exp = buildPhotoExportCanvas('image/png');
+    const blobPromise = _canvasToBlobPromise(exp, 'image/png').then(blob => {
+      if (!blob?.size) throw new Error('Could not render clipboard PNG.');
+      return blob;
+    });
+    // Ask for clipboard access in the click, rather than after async encoding.
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
+    closeEM();
+    toast(`Copied ${exp.width}×${exp.height} PNG to the clipboard.`);
+  } catch (err) {
+    toast('Couldn’t copy the image. Use Download Image to save a PNG instead.');
   }
-
-  if (S.expPreset === 'original' || !sizes[S.expPreset]) {
-    expCtx.drawImage(src, 0, 0, targetW, targetH);
-  } else {
-    const s = Math.max(targetW / canvas.width, targetH / canvas.height);
-    const dw = canvas.width * s;
-    const dh = canvas.height * s;
-    expCtx.drawImage(src, (targetW - dw) / 2, (targetH - dh) / 2, dw, dh);
-  }
-
-  exp.toBlob(blob => {
-    if (!blob) {
-      toast('Failed to render clipboard blob.');
-      return;
-    }
-    if (navigator.clipboard && window.ClipboardItem) {
-      navigator.clipboard.write([new ClipboardItem({'image/png': blob})])
-        .then(() => {
-          closeEM();
-          toast(`📋 Copied crisp ${targetW}×${targetH} PNG (${formatBytes(blob.size)}) to clipboard!`);
-        })
-        .catch(err => {
-          console.warn('Clipboard write error:', err);
-          toast('Clipboard export not permitted in this context.');
-        });
-    } else {
-      toast('Clipboard copy not supported by your browser.');
-    }
-  }, 'image/png');
 }
 
-// NATIVE MOBILE SHARE / SAVE TO CAMERA ROLL (FALLS BACK CLEANLY TO DOWNLOAD)
-async function doShareImage() {
-  if (!S.hasImg) { toast('Open a photo first!'); closeEM(); return; }
-  const quality = (parseInt(document.getElementById('exp-quality').value) || 92) / 100;
-  const mime = {jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp'}[S.fmt] || 'image/jpeg';
-  const dims = getExpDimensions();
-  const src = document.createElement('canvas');
-  src.width = canvas.width; src.height = canvas.height;
-  compositeClean(src.getContext('2d'), canvas.width, canvas.height);
-
-  const exp = document.createElement('canvas');
-  exp.width = dims.w; exp.height = dims.h;
-  const expCtx = exp.getContext('2d');
-  expCtx.imageSmoothingEnabled = true;
-  expCtx.imageSmoothingQuality = 'high';
-  if (S.fmt === 'jpg') {
-    expCtx.fillStyle = (S.canvasBg && S.canvasBg !== 'transparent') ? S.canvasBg : '#ffffff';
-    expCtx.fillRect(0, 0, dims.w, dims.h);
-  }
-  if (S.expPreset === 'original') {
-    expCtx.drawImage(src, 0, 0, dims.w, dims.h);
-  } else {
-    const s = Math.max(dims.w / canvas.width, dims.h / canvas.height);
-    const dw = canvas.width * s, dh = canvas.height * s;
-    expCtx.drawImage(src, (dims.w - dw) / 2, (dims.h - dh) / 2, dw, dh);
-  }
-  const maxBytes = (S.targetMaxKB && S.targetMaxKB > 0) ? S.targetMaxKB * 1024 : 0;
-  const res = await compressCanvasToMaxBytes(exp, mime, quality, maxBytes);
-  const blob = res.blob;
-  const baseName = (S.imgName || 'Masterpiece').replace(/[^a-zA-Z0-9_-]/g, '_');
-  const outExt = blobExtFor((blob && blob.type) || mime);
-  const filename = `HattyFocus_${baseName}_${res.canvas.width}x${res.canvas.height}.${outExt}`;
-  if (blob && navigator.share && navigator.canShare) {
-    try {
-      const file = new File([blob], filename, { type: (blob && blob.type) || mime });
-      if (navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: S.imgName || 'Hatty Focus Photo' });
-        closeEM();
-        toast('✅ Shared photo!');
-        return;
-      }
-    } catch (err) {
-      if (err && err.name === 'AbortError') return;
-    }
-  }
-  // Fallback to direct download if Web Share with files isn't supported
-  doExport();
-}
+function doShareImage() { return deliverPhoto(true); }
 
 // ROTATE & TRANSFORM HELPERS
 function rotateCW() {
@@ -18049,6 +17819,7 @@ const MobileStudio = {
         titleEl.textContent = '✂️ Refine Edge';
         actsEl.innerHTML = `
           <button class="mob-tray-chip" onclick="startLassoBrush()">🖌 Brush</button>
+          <button class="mob-tray-chip" onclick="openBGRComparison()">Compare</button>
           <button class="mob-tray-chip" onclick="cancelBGRRefine()">↺ Revert</button>
           <button class="mob-tray-chip accent" onclick="applyBGRRefine()">✓ Done</button>
         `;
@@ -18366,7 +18137,7 @@ const MobileStudio = {
   },
 
   async runAutoCutout() {
-    toast('✂️ Analyzing subject & removing background…');
+    toast('Preparing the local cutout…');
     await applyAutoBGR();
   },
 
@@ -20214,5 +19985,15 @@ function toggleInspectorAdDock() {
 </script>
 <script src="https://affizy.network/delivery.js" referrerpolicy="no-referrer" async></script>
 <script src="https://cdn.apitiny.net/scripts/v2.0/main.js" data-site-id="6afb2b1e72e32d7989c2312e" data-test-mode="false" referrerpolicy="no-referrer" async></script>
+<dialog id="bgr-compare-dialog" aria-labelledby="bgr-compare-title" onclose="clearBGRComparisonImages()">
+  <header>
+    <h2 id="bgr-compare-title">Before and after cutout</h2>
+    <button type="button" class="btn btn-outline" style="min-height:44px" onclick="this.closest('dialog').close()" autofocus>Close</button>
+  </header>
+  <div class="bgr-compare-grid">
+    <figure><figcaption>Original</figcaption><img id="bgr-compare-original" alt="Photo before background removal"></figure>
+    <figure><figcaption>Cutout</figcaption><img id="bgr-compare-cutout" alt="Photo with background removed on a checkerboard"></figure>
+  </div>
+</dialog>
 </body>
 </html>

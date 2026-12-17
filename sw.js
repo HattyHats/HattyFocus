@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hattyfocus-pro-v6';
+const CACHE_NAME = 'hattyfocus-pro-v8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -24,7 +24,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(cacheNames => Promise.all(
       cacheNames
-        .filter(cacheName => cacheName !== CACHE_NAME)
+        .filter(cacheName => cacheName.startsWith('hattyfocus-pro-') && cacheName !== CACHE_NAME)
         .map(cacheName => caches.delete(cacheName))
     )).then(() => self.clients.claim())
   );
