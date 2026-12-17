@@ -4573,6 +4573,14 @@ body.zen-mode #rp-ad-dock {
 }
 
 </style>
+<style>
+.hatty-creator-step{box-sizing:border-box;color:inherit;background:var(--surface,#111827);border:1px solid var(--border,#334155);border-radius:12px;margin:.75rem auto;padding:0 .875rem;width:min(100%,34rem);font:500 .875rem/1.55 system-ui,sans-serif;text-align:left;}
+.hatty-creator-step summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent,#67e8f9);font-weight:700;}
+.hatty-creator-step ol{margin:.275rem 0 .625rem;padding:0 0 0 1.25rem;list-style:decimal;}
+.hatty-creator-step a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent,#67e8f9);text-decoration:underline;text-underline-offset:.2em;}
+.hatty-creator-step a:focus-visible,.hatty-creator-step summary:focus-visible{outline:2px solid var(--accent,#67e8f9);outline-offset:3px;}
+.hatty-creator-step nav{display:flex;column-gap:1rem;flex-wrap:wrap;}
+</style>
 </head>
 <body>
 
@@ -4771,6 +4779,19 @@ body.zen-mode #rp-ad-dock {
             <button class="btn btn-ghost" id="dz-install-btn" style="border:1px solid rgba(212,163,89,0.4);color:var(--accent)" onclick="PWAInstall.trigger()">📲 Install App</button>
           </div>
         </div>
+
+        <details class="hatty-creator-step">
+          <summary>Creator workflow: make a thumbnail and GIF</summary>
+          <ol>
+            <li>Open a photo or try the sample sunset. Crop it to 16:9, add your title, then export a JPG or PNG for your thumbnail.</li>
+            <li>For an animated companion, open GIF Maker, choose Images to GIF, and select the exported PNG yourself. Choose a Motion Magic effect, preview it, then export.</li>
+          </ol>
+          <nav aria-label="More Hatty creator tools">
+            <a href="https://hattygifmaker.org/" data-hatty-project="hatty-gif-maker" target="_blank" rel="noopener noreferrer">Open Hatty’s GIF Maker</a>
+            <a href="https://earnwithhatty.com/#ecosystem" data-hatty-project="learn-with-hatty" target="_blank" rel="noopener noreferrer">More Hatty tools</a>
+          </nav>
+        </details>
+
         <div id="recent-edits-home" style="display:none">
           <div class="recent-hdr">
             <span class="recent-hdr-title">🕘 Recent Local Drafts</span>
